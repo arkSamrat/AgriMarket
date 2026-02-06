@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Application</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Agricultural theme customization */
+    .bg-agri-green {
+      background-color: #6da34d;
+    }
+    .text-agri-yellow {
+      color: #ffd700;
+    }
+    .bg-agri-brown {
+      background-color: #8b4513;
+    }
+  </style>
+</head>
+<body class="bg-agri-green min-h-screen flex">
+
+  <!-- Sidebar - Users List 
+  <div class="w-1/4 bg-agri-brown text-white p-4">
+    <h2 class="text-xl mb-4 font-bold">Farmers to Chat With</h2>
+    <ul id="userList">
+      <%// users.forEach(function(user) { %>
+        <li class="py-2 px-4 mb-2 rounded bg-agri-green hover:bg-agri-yellow cursor-pointer">
+         // <%= //user.name %>
+        </li>
+      <%// }); %>
+    </ul>
+  </div>
+-->
+  <!-- Chat Section -->
+  <div class="flex-grow flex flex-col bg-white p-4">
+    <div class="flex-grow overflow-y-auto mb-4" id="messageSection">
+      <h2 class="text-2xl font-bold mb-4 text-agri-brown">Chat with <span id="chatWith">Select a user</span></h2>
+      <div id="messages" class="space-y-2">
+        <!-- Messages will appear here -->
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="flex items-center">
+      <input type="text" id="messageInput" class="flex-grow p-2 border border-agri-brown rounded" placeholder="Type a message...">
+      <button id="sendButton" class="ml-4 bg-agri-brown text-white px-4 py-2 rounded hover:bg-agri-yellow">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const socket = io();
+
+    document.getElementById('sendButton').addEventListener('click', function() {
+      const message = document.getElementById('messageInput').value;
+      if (message) {
+        socket.emit('sendMessage', message);
+        document.getElementById('messageInput').value = '';
+      }
+    });
+
+    socket.on('receiveMessage', function(data) {
+      const messageSection = document.getElementById('messages');
+      const messageElement = document.createElement('div');
+      messageElement.textContent = data.message;
+      messageElement.className = 'p-2 bg-agri-yellow rounded';
+      messageSection.appendChild(messageElement);
+    });
+  </script>
+</body>
+</html>

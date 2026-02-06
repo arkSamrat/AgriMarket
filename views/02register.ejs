@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    :root {
+      --agriculture-green: #3f8a3e;
+      --agriculture-brown: #6d4f33;
+      --light-green: #e9f5e9;
+    }
+    body {
+      background-color: var(--light-green);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-light-green">
+  <div class="w-full max-w-md bg-white rounded-lg shadow-lg p-6">
+    <h2 class="text-center text-3xl font-bold text-agriculture-green mb-4">Farmer Registration</h2>
+
+    <form action="/farmer_register" method="POST" enctype="multipart/form-data" class="space-y-4">
+      
+      
+      <div>
+        <label for="username" class="block text-sm font-semibold text-agriculture-green">Username</label>
+        <input type="text" id="username" name="username" class="mt-1 block w-full border border-agriculture-green rounded-md py-2 px-3 shadow-sm focus:ring-2 focus:ring-agriculture-green focus:border-agriculture-green" placeholder="Enter your username" required>
+      </div>
+
+      
+      <div>
+        <label for="email" class="block text-sm font-semibold text-agriculture-green">Email</label>
+        <input type="email" id="email" name="email" class="mt-1 block w-full border border-agriculture-green rounded-md py-2 px-3 shadow-sm focus:ring-2 focus:ring-agriculture-green focus:border-agriculture-green" placeholder="Enter your email" required>
+      </div>
+
+      
+      <div>
+        <label for="password" class="block text-sm font-semibold text-agriculture-green">Password</label>
+        <input type="password" id="password" name="password" class="mt-1 block w-full border border-agriculture-green rounded-md py-2 px-3 shadow-sm focus:ring-2 focus:ring-agriculture-green focus:border-agriculture-green" placeholder="Enter your password" required>
+      </div>
+
+      
+      <div>
+        <label for="contactInfo" class="block text-sm font-semibold text-agriculture-green">Contact Info</label>
+        <input type="text" id="contactInfo" name="contactInfo" class="mt-1 block w-full border border-agriculture-green rounded-md py-2 px-3 shadow-sm focus:ring-2 focus:ring-agriculture-green focus:border-agriculture-green" placeholder="Phone number or address" required>
+      </div>
+      
+
+      <div>
+        <label for="name" class="block text-sm font-semibold text-agriculture-green">Name</label>
+        <input type="text" id="name" name="name" class="mt-1 block w-full border border-agriculture-green rounded-md py-2 px-3 shadow-sm focus:ring-2 focus:ring-agriculture-green focus:border-agriculture-green" placeholder="Phone number or address" required>
+      </div>
+
+
+
+      <div>
+        <label for="profilePic" class="block text-sm font-semibold text-agriculture-green">Profile Picture</label>
+        <input type="file" id="profilePic" name="profilePic" class="mt-1 block w-full text-agriculture-green focus:ring-2 focus:ring-agriculture-green focus:border-agriculture-green" accept="image/*" >
+      </div>
+      
+      
+      <div>
+        <button type="submit" class="w-full bg-agriculture-green text-green-500 py-2 px-4 rounded-md hover:bg-agriculture-brown transition duration-300 font-bold">Register</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

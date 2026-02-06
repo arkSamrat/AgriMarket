@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriMarket - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="bg-green-600 p-4 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-3xl font-extrabold">AgriMarket</a>
+            <ul class="flex space-x-6 text-lg">
+                <li><a href="/" class="hover:text-gray-200">Home</a></li>
+                <% if (user) { %>
+                    <li><a href="#" class="hover:text-gray-200">Hello, <%=modify(user.name)%></a></li>
+                    <li><a href="/logout" class="hover:text-gray-200">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/register" class="hover:text-gray-200">Register</a></li>
+                    <li><a href="/login" class="hover:text-gray-200">Login</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Error message section -->
+    <% if (error) { %>
+        <div class="bg-red-500 text-white p-4 text-center">
+            <p><%= error %></p>
+        </div>
+    <% } %>
+
+    <header class="bg-cover bg-center h-64 flex items-center justify-center" style="background-image: url('https://source.unsplash.com/1600x900/?farm,agriculture');">
+        <div class="text-center text-white bg-black bg-opacity-40 p-6 rounded-md">
+            <h1 class="text-4xl font-bold">Welcome to AgriMarket</h1>
+            <p class="mt-2 text-lg">Find the best agricultural products or sell your produce.</p>
+        </div>
+    </header>
+
+    <section class="container mx-auto mt-12 px-4">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-green-600">What would you like to do?</h2>
+            <p class="text-gray-600 mt-2">Select an option to proceed.</p>
+        </div>
+
+        <div class="flex justify-center space-x-4">
+            <a href="/buy" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition duration-200">Buy Products</a>
+            <a href="/product" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition duration-200">Sell Products</a>
+            <a href="/query" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition duration-200">Make Requirements</a>
+        </div>
+    </section>
+    <% if (!error) { %>
+        <section class="container mx-auto mt-12 px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-green-600">Available Products</h2>
+                <p class="text-gray-600 mt-2">Browse through our selection of fresh agricultural items.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <%if(products.length>0){%>
+                <% products.slice(0,10).forEach(product => { %>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-200 ease-in-out">
+                        <img src="/images/productUpload/<%= product.image %>" alt="<%= product.name %>" class="w-full h-48 object-cover rounded-md mb-4">
+                        <h3 class="text-xl font-semibold text-green-600 mb-2"><%= product.name %></h3>
+                        <p class="text-gray-700"><strong>Price:</strong> $<%= product.price %></p>
+                        <p class="text-gray-700"><strong>Quantity:</strong> <%= product.quantity %> kg</p>
+                        <p class="text-gray-700"><strong>Quality:</strong> <%= product.quality %></p>
+                        <!-- <p class="text-gray-700"><strong>Genuine:</strong> <%= product.quality %></p> -->
+                        <div class="mt-4 flex justify-between">
+                            <a href="/product/<%= product.id %>" class="bg-green-600 text-white px-3 py-1 rounded-lg hover:bg-green-700 transition duration-200">View Details</a>
+                        </div>
+                    </div>
+                <% }); %>
+                    <%}%>
+            </div>
+        </section>
+
+        <section class="container mx-auto mt-12 px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-green-600">Buyer Requirements</h2>
+                <p class="text-gray-600 mt-2">See what buyers are looking for. Contact them for deals!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <%if(queries.length>0){%>
+
+                <% queries.slice(0,10).forEach(query => { %>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-200 ease-in-out">
+                        <h3 class="text-xl font-semibold text-green-600 mb-2"><%= query.productName %></h3>
+                        <p class="text-gray-700"><strong>Desired Price:</strong> $<%= query.desiredPrice.toFixed(2) %></p>
+                        <p class="text-gray-700"><strong>Desired Quantity:</strong> <%= query.desiredQuantity %> kg</p>
+                        <p class="text-gray-700"><strong>Required Quality:</strong> <%= query.desiredQuality %></p>
+                        <div class="mt-4 flex justify-between">
+                            <a href="/query/<%= query.id %>" class="bg-green-600 text-white px-3 py-1 rounded-lg hover:bg-green-700 transition duration-200">View Query</a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+    <% } %>
+    <%}%>
+    <footer class="bg-green-700 text-white p-6 text-center mt-12">
+        <p>&copy; 2024 AgriMarket. All rights reserved.</p>
+    </footer>
+    <%
+    function modify(fname)
+    {
+        let name=fname.toUpperCase();
+        f=name.charAt(0);
+        let newName=f+fname.substring(1,name.length);
+        return newName;
+    }
+    %>
+</body>
+</html>
